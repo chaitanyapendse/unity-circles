@@ -1,0 +1,63 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Unity Circles - {% block title %}Connect & Grow{% endblock %}</title>
+    
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{% static 'css/styles.css' %}">
+</head>
+<body>
+
+    <nav class="navbar">
+        <div class="container nav-content">
+            <a href="/" class="nav-logo">
+                <i data-lucide="circles" style="color: var(--primary);"></i> Unity Circles
+            </a>
+            
+            <button id="mobile-menu-toggle" class="mobile-menu-btn">
+                <i data-lucide="menu"></i>
+            </button>
+
+            <div class="nav-links" id="nav-links-container">
+                {% if user.is_authenticated %}
+                    <a href="{% url 'dashboard' %}" class="nav-link">Dashboard</a>
+                    <a href="{% url 'mentors' %}" class="nav-link">Mentors</a>
+                    <a href="{% url 'communities' %}" class="nav-link">Communities</a>
+                    <a href="{% url 'meetings' %}" class="nav-link">Meetings</a>
+                    <a href="{% url 'messages' %}" class="nav-link">Messages</a>
+                    
+                    <a href="{% url 'profile' %}" class="avatar">
+                        {% if user.profile.photo %}
+                            <img src="{{ user.profile.photo.url }}" alt="Profile">
+                        {% else %}
+                            {{ user.first_name|slice:":1" }}
+                        {% endif %}
+                    </a>
+                    
+                    <form action="{% url 'logout' %}" method="post" style="display:inline;">
+                        {% csrf_token %}
+                        <button type="submit" class="nav-link" style="background:none; border:none; margin-left:1rem; cursor: pointer;">
+                            <i data-lucide="log-out" style="width:20px;"></i>
+                        </button>
+                    </form>
+                {% else %}
+                    <a href="{% url 'login' %}" class="nav-link">Login</a>
+                    <a href="{% url 'signup' %}" class="btn btn-primary" style="height: 2.5rem; font-size: 0.9rem;">Sign Up</a>
+                {% endif %}
+            </div>
+        </div>
+    </nav>
+
+    <main>
+        {% block content %}
+        {% endblock %}
+    </main>
+
+    <script src="{% static 'js/main.js' %}"></script>
+</body>
+</html>
